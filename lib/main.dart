@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+import 'package:reminder/components/card/reminder_card.dart';
+import 'package:reminder/pages/addpanel/add_goals_panel.dart';
+import 'package:reminder/pages/mainPage/frame.dart';
+
+void main() {
+  runApp(const App());
+}
+
+class App extends StatefulWidget {
+  const App({super.key});
+
+  @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  bool _isAddPanelVisible = false;
+
+  void _showAddPanel() {
+    setState(() {
+      _isAddPanelVisible = true;
+    });
+
+  }
+
+  void _hideAddPanel() {
+    setState(() {
+      _isAddPanelVisible = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Reminder',
+
+      themeMode: ThemeMode.system,
+
+      theme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.light,
+
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.deepOrange,
+          brightness: Brightness.light,
+        ),
+
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(backgroundColor: Colors.deepOrange),
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          surfaceTintColor: Colors.transparent,
+          scrolledUnderElevation: 0,
+        ),
+      ),
+
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.dark,
+
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.deepOrange,
+          brightness: Brightness.dark,
+        ),
+
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.deepOrange,
+          surfaceTintColor: Colors.transparent,
+          scrolledUnderElevation: 0,
+        ),
+      ),
+
+      home: Stack(
+        children: [
+          Frame(onAddPressed: _showAddPanel),
+          if (_isAddPanelVisible) AddGoalsPanel(onClose: _hideAddPanel),
+        ],
+      ),
+    );
+  }
+}
