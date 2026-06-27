@@ -57,32 +57,34 @@ class CardLists {
 }
 
 
-void _updateCardData() {
-  final goals = GoalLists.goals;
-  int totalGoals = goals.length;
-  int onSetCount = goals.where((g) => g.isOnset).length;
-  int completedCount = goals.where((g) => g.isCompleted).length;
-  int totalSubgoals =
-  goals.fold(0, (sum, g) => sum + (g.subgoals?.length ?? 0));
-
-  CardLists.statData[0].value = completedCount;
-  CardLists.statData[0].message = '$completedCount Goals Completed';
-  CardLists.statData[1].value = onSetCount;
-  CardLists.statData[1].message = '$onSetCount active goals';
-  CardLists.statData[2].value = totalGoals;
-  CardLists.statData[2].message = '$totalGoals Goals set';
-  CardLists.statData[3].value = totalSubgoals;
-  CardLists.statData[3].message = '$totalSubgoals Subgoals';
-}
-
 class ReminderStatistics extends StatefulWidget {
   const ReminderStatistics({super.key});
+
 
   @override
   State<ReminderStatistics> createState() => _ReminderStatisticsState();
 }
 
 class _ReminderStatisticsState extends State<ReminderStatistics> {
+
+  void _updateCardData() {
+    final goals = GoalLists.goals;
+    int totalGoals = goals.length;
+    int onSetCount = goals.where((g) => g.isOnset).length;
+    int completedCount = goals.where((g) => g.isCompleted).length;
+    int totalSubgoals =
+    goals.fold(0, (sum, g) => sum + (g.subgoals?.length ?? 0));
+
+    CardLists.statData[0].value = completedCount;
+    CardLists.statData[0].message = '$completedCount Goals Completed';
+    CardLists.statData[1].value = onSetCount;
+    CardLists.statData[1].message = '$onSetCount active goals';
+    CardLists.statData[2].value = totalGoals;
+    CardLists.statData[2].message = '$totalGoals Goals set';
+    CardLists.statData[3].value = totalSubgoals;
+    CardLists.statData[3].message = '$totalSubgoals Subgoals';
+  }
+
   @override
   void initState() {
     super.initState();
@@ -96,14 +98,17 @@ class _ReminderStatisticsState extends State<ReminderStatistics> {
   }
 
   void _onStatsChanged() {
-    setState(() {});
+    setState(() {
+      _updateCardData();
+
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    _updateCardData();
 
     return GridView.builder(
+      physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisExtent: 130,

@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:reminder/components/filterbutton/filter_button.dart';
 
 class Goals {
@@ -8,6 +8,7 @@ class Goals {
   List<String>? subgoals;
   bool isOnset;
   bool isCompleted;
+  DateTime? reminderTime;
 
   Goals({
     required this.title,
@@ -15,6 +16,7 @@ class Goals {
     this.subgoals,
     this.isOnset = false,
     this.isCompleted = false,
+    this.reminderTime,
   });
 }
 
@@ -23,7 +25,13 @@ class GoalLists {
 }
 
 final ValueNotifier<int> goalUpdateNotifier = ValueNotifier<int>(0);
-final ValueNotifier<List<Goals>> filteredGoals = ValueNotifier<List<Goals>>([...GoalLists.goals].toList());
+final ValueNotifier<List<Goals>> filteredGoals = ValueNotifier<List<Goals>>(
+  [...GoalLists.goals].toList(),
+);
+
+String _formatTime(DateTime dt) {
+  return DateFormat('MMM dd, yyyy  hh:mm a').format(dt);
+}
 
 class ReminderCard extends StatefulWidget {
   const ReminderCard({super.key});
@@ -46,7 +54,10 @@ class _ReminderCardState extends State<ReminderCard> {
             children: [
               Text(
                 goal.title,
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 8),
               Text(
@@ -57,17 +68,22 @@ class _ReminderCardState extends State<ReminderCard> {
               if (subgoals.isEmpty)
                 const Text('No subgoals', style: TextStyle(color: Colors.grey))
               else
-                ...subgoals.map((sg) => Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Row(
-                        children: [
-                          const Icon(Icons.circle_outlined,
-                              size: 16, color: Colors.orange),
-                          const SizedBox(width: 8),
-                          Text(sg, style: const TextStyle(fontSize: 15)),
-                        ],
-                      ),
-                    )),
+                ...subgoals.map(
+                  (sg) => Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.circle_outlined,
+                          size: 16,
+                          color: Colors.orange,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(sg, style: const TextStyle(fontSize: 15)),
+                      ],
+                    ),
+                  ),
+                ),
             ],
           ),
         );
@@ -100,7 +116,6 @@ class _ReminderCardState extends State<ReminderCard> {
               return Card(
                 color: Colors.white70,
                 child: Container(
-
                   padding: const EdgeInsetsGeometry.symmetric(
                     horizontal: 10,
                     vertical: 20,
@@ -118,7 +133,6 @@ class _ReminderCardState extends State<ReminderCard> {
                                 filteredGoals.value = applyFilter();
                               });
                               _updateStats();
-
                             },
                             icon: items.isOnset
                                 ? const Icon(Icons.radio_button_checked)
@@ -127,12 +141,26 @@ class _ReminderCardState extends State<ReminderCard> {
                             padding: const EdgeInsetsGeometry.all(2),
                           ),
 
-                          Text(
-                            items.title,
-                            style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight(500),
-                            ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                items.title,
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight(500),
+                                ),
+                              ),
+
+                              if (items.reminderTime != null)
+                                Text(
+                                  _formatTime(items.reminderTime!),
+                                  style: const TextStyle(
+                                    color: Colors.grey,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                            ],
                           ),
 
                           const Spacer(),
@@ -159,7 +187,10 @@ class _ReminderCardState extends State<ReminderCard> {
                       ),
 
                       Padding(
-                        padding: const EdgeInsetsGeometry.symmetric(horizontal: 40, vertical: 10),
+                        padding: const EdgeInsetsGeometry.symmetric(
+                          horizontal: 40,
+                          vertical: 10,
+                        ),
                         child: Text(items.description),
                       ),
 
@@ -192,7 +223,8 @@ class _ReminderCardState extends State<ReminderCard> {
                               ),
                             ),
                             child: Text(
-                                items.isCompleted ? 'Completed' : 'Complete'),
+                              items.isCompleted ? 'Completed' : 'Complete',
+                            ),
                           ),
                         ],
                       ),

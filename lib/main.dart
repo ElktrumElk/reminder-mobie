@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:reminder/components/card/reminder_card.dart';
+import 'package:reminder/components/settings/settings_sheet.dart';
 import 'package:reminder/pages/addpanel/add_goals_panel.dart';
 import 'package:reminder/pages/mainPage/frame.dart';
 
@@ -21,7 +22,6 @@ class _AppState extends State<App> {
     setState(() {
       _isAddPanelVisible = true;
     });
-
   }
 
   void _hideAddPanel() {
@@ -31,11 +31,27 @@ class _AppState extends State<App> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    isDarkMode.addListener(_onDarkModeChanged);
+  }
+
+  @override
+  void dispose() {
+    isDarkMode.removeListener(_onDarkModeChanged);
+    super.dispose();
+  }
+
+  void _onDarkModeChanged() {
+    setState(() {});
+  }
+
+  @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Reminder',
 
-      themeMode: ThemeMode.system,
+      themeMode: isDarkMode.value ? ThemeMode.dark : ThemeMode.light,
 
       theme: ThemeData(
         useMaterial3: true,

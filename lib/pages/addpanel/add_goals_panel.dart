@@ -39,11 +39,13 @@ class _AddGoalsPanelState extends State<AddGoalsPanel> {
       title: title,
       description: description,
       subgoals: subgoals.isNotEmpty ? subgoals : null,
+      reminderTime: reminderTimeNotifier.value,
     ));
 
     _titleController.clear();
     _descriptionController.clear();
     subGoalsListNotifier.value = [];
+    reminderTimeNotifier.value = null;
     filteredGoals.value = applyFilter();
     goalUpdateNotifier.value++;
 

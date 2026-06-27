@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:reminder/components/settings/settings_sheet.dart';
 import 'package:reminder/pages/mainPage/main_page.dart';
 import 'package:reminder/components/floatingAddButton/floating_add_button.dart';
 
@@ -21,7 +22,7 @@ class Frame extends StatelessWidget {
             ],
           ),
           actions: [
-            IconButton(onPressed: () {}, icon: Icon(Icons.settings))
+            IconButton(onPressed: () => SettingsSheet.show(context), icon: Icon(Icons.settings))
           ],
         ),
         body: MainPage(),

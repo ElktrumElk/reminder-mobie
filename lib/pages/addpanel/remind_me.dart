@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+final ValueNotifier<DateTime?> reminderTimeNotifier = ValueNotifier<DateTime?>(null);
+
 class RemindMe extends StatefulWidget {
   const RemindMe({super.key});
 
@@ -25,6 +27,7 @@ class _RemindMeState extends State<RemindMe> {
     if (pickedDate != null) {
       setState(() {
         _selectedDate = pickedDate;
+        _updateReminderTime();
       });
     }
   }
@@ -39,7 +42,22 @@ class _RemindMeState extends State<RemindMe> {
     if (pickedTime != null) {
       setState(() {
         _selectedTime = pickedTime;
+        _updateReminderTime();
       });
+    }
+  }
+
+  void _updateReminderTime() {
+    if (_selectedDate != null && _selectedTime != null) {
+      reminderTimeNotifier.value = DateTime(
+        _selectedDate!.year,
+        _selectedDate!.month,
+        _selectedDate!.day,
+        _selectedTime!.hour,
+        _selectedTime!.minute,
+      );
+    } else {
+      reminderTimeNotifier.value = null;
     }
   }
 
