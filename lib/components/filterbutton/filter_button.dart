@@ -26,115 +26,43 @@ List<Goals> applyFilter() {
 class _FilterButtonState extends State<FilterButton> {
   List<String> filters = ['All', 'onSet', 'Unactive', 'Completed'];
 
+  Widget _buildFilterButton(int index) {
+    final theme = Theme.of(context);
+    final isActive = activeFilterIndex == index;
+
+    return FilledButton(
+      onPressed: () {
+        setState(() {
+          activeFilterIndex = index;
+        });
+        filteredGoals.value = applyFilter();
+      },
+      style: FilledButton.styleFrom(
+        backgroundColor: isActive ? theme.colorScheme.primary : Colors.transparent,
+        foregroundColor: isActive
+            ? theme.colorScheme.onPrimary
+            : theme.colorScheme.onSurface,
+        side: BorderSide(
+          color: isActive ? Colors.transparent : theme.colorScheme.outlineVariant,
+        ),
+      ),
+      child: Text(filters[index],),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListView(
       scrollDirection: Axis.horizontal,
       shrinkWrap: true,
-
       children: [
-
-        FilledButton(
-
-          onPressed: () {
-            setState(() {
-              activeFilterIndex = 0;
-            });
-            filteredGoals.value = applyFilter();
-          },
-
-          style: ButtonStyle(
-            backgroundColor: WidgetStateProperty.all(
-              activeFilterIndex == 0 ? Colors.deepOrange : Colors.transparent,
-            ),
-            foregroundColor: WidgetStateProperty.all(
-              activeFilterIndex == 0 ? Colors.white : Colors.black,
-            ),
-            side: WidgetStateProperty.all(
-              BorderSide(
-                color: activeFilterIndex == 0 ? Colors.transparent : Colors.grey,
-              ),
-            ),
-          ),
-          child: Text(filters[0]),
-        ),
-
+        _buildFilterButton(0),
         const SizedBox(width: 10),
-        FilledButton(
-          onPressed: () {
-            setState(() {
-              activeFilterIndex = 1;
-            });
-            filteredGoals.value = applyFilter();
-          },
-
-          style: ButtonStyle(
-            backgroundColor: WidgetStateProperty.all(
-              activeFilterIndex == 1 ? Colors.deepOrange : Colors.transparent,
-            ),
-            foregroundColor: WidgetStateProperty.all(
-              activeFilterIndex == 1 ? Colors.white : Colors.black,
-            ),
-            side: WidgetStateProperty.all(
-              BorderSide(
-                color: activeFilterIndex == 1 ? Colors.transparent : Colors.grey,
-              ),
-            ),
-          ),
-
-          child: Text(filters[1]),
-        ),
+        _buildFilterButton(1),
         const SizedBox(width: 10),
-        FilledButton(
-          onPressed: () {
-            setState(() {
-              activeFilterIndex = 2;
-            });
-            filteredGoals.value = applyFilter();
-          },
-
-          style: ButtonStyle(
-            backgroundColor: WidgetStateProperty.all(
-              activeFilterIndex == 2 ? Colors.deepOrange : Colors.transparent,
-            ),
-            foregroundColor: WidgetStateProperty.all(
-              activeFilterIndex == 2 ? Colors.white : Colors.black,
-            ),
-            side: WidgetStateProperty.all(
-              BorderSide(
-                color: activeFilterIndex == 2 ? Colors.transparent : Colors.grey,
-              ),
-            ),
-          ),
-
-          child: Text(filters[2]),
-        ),
-
+        _buildFilterButton(2),
         const SizedBox(width: 10),
-        FilledButton(
-          onPressed: () {
-            setState(() {
-              activeFilterIndex = 3;
-            });
-            filteredGoals.value = applyFilter();
-          },
-
-          style: ButtonStyle(
-            backgroundColor: WidgetStateProperty.all(
-              activeFilterIndex == 3 ? Colors.deepOrange : Colors.transparent,
-            ),
-            foregroundColor: WidgetStateProperty.all(
-              activeFilterIndex == 3 ? Colors.white : Colors.black,
-            ),
-            side: WidgetStateProperty.all(
-              BorderSide(
-                color: activeFilterIndex == 3 ? Colors.transparent : Colors.grey,
-              ),
-            ),
-          ),
-
-          child: Text(filters[3]),
-        ),
+        _buildFilterButton(3),
       ],
     );
   }

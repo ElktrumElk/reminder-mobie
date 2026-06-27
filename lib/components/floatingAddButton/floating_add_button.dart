@@ -7,13 +7,14 @@ class FloatingAddButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return ElevatedButton.icon(
       onPressed: onPressed,
       label: const Text('Add'),
       icon: const Icon(Icons.add),
-      style: ButtonStyle(
-        backgroundColor: WidgetStateProperty.all(Colors.deepOrange),
-        foregroundColor: WidgetStateProperty.all(Colors.white),
+      style: ElevatedButton.styleFrom(
+        backgroundColor: theme.colorScheme.primary,
+        foregroundColor: theme.colorScheme.onPrimary,
       ),
     );
   }

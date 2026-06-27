@@ -43,6 +43,7 @@ class ReminderCard extends StatefulWidget {
 class _ReminderCardState extends State<ReminderCard> {
   void _showSubGoals(BuildContext context, Goals goal) {
     final subgoals = goal.subgoals ?? [];
+    final theme = Theme.of(context);
     showModalBottomSheet(
       context: context,
       builder: (context) {
@@ -54,32 +55,51 @@ class _ReminderCardState extends State<ReminderCard> {
             children: [
               Text(
                 goal.title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
+                  color: theme.colorScheme.onSurface,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
                 'Subgoals',
-                style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+                style: TextStyle(
+                  fontSize: 16,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
               const SizedBox(height: 12),
               if (subgoals.isEmpty)
-                const Text('No subgoals', style: TextStyle(color: Colors.grey))
+
+                Row(
+                  children: [
+                    Text(
+                      'No subgoals',
+                      style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
+                    ),
+                  ],
+                ) 
+
               else
                 ...subgoals.map(
                   (sg) => Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.circle_outlined,
                           size: 16,
-                          color: Colors.orange,
+                          color: theme.colorScheme.primary,
                         ),
                         const SizedBox(width: 8),
-                        Text(sg, style: const TextStyle(fontSize: 15)),
+                        Text(
+                          sg,
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: theme.colorScheme.onSurface,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -97,13 +117,17 @@ class _ReminderCardState extends State<ReminderCard> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     List<Goals> goals = filteredGoals.value;
 
     return goals.isEmpty
         ? SizedBox(
             height: 100,
             child: Center(
-              child: Text('No Goals set', style: TextStyle(color: Colors.grey)),
+              child: Text(
+                'No Goals set',
+                style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
+              ),
             ),
           )
         : ListView.builder(
@@ -114,7 +138,7 @@ class _ReminderCardState extends State<ReminderCard> {
             itemBuilder: (context, index) {
               Goals items = goals[index];
               return Card(
-                color: Colors.white70,
+                color: theme.colorScheme.surfaceContainerLow,
                 child: Container(
                   padding: const EdgeInsetsGeometry.symmetric(
                     horizontal: 10,
@@ -137,7 +161,7 @@ class _ReminderCardState extends State<ReminderCard> {
                             icon: items.isOnset
                                 ? const Icon(Icons.radio_button_checked)
                                 : const Icon(Icons.circle_outlined),
-                            color: Colors.orange,
+                            color: theme.colorScheme.primary,
                             padding: const EdgeInsetsGeometry.all(2),
                           ),
 
@@ -146,17 +170,18 @@ class _ReminderCardState extends State<ReminderCard> {
                             children: [
                               Text(
                                 items.title,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight(500),
+                                  color: theme.colorScheme.onSurface,
                                 ),
                               ),
 
                               if (items.reminderTime != null)
                                 Text(
                                   _formatTime(items.reminderTime!),
-                                  style: const TextStyle(
-                                    color: Colors.grey,
+                                  style: TextStyle(
+                                    color: theme.colorScheme.onSurfaceVariant,
                                     fontSize: 13,
                                   ),
                                 ),
@@ -167,7 +192,10 @@ class _ReminderCardState extends State<ReminderCard> {
 
                           IconButton(
                             onPressed: () {},
-                            icon: const Icon(Icons.edit),
+                            icon: Icon(
+                              Icons.edit,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
                           ),
                           const SizedBox(width: 5),
                           IconButton(
@@ -178,9 +206,9 @@ class _ReminderCardState extends State<ReminderCard> {
                               });
                               _updateStats();
                             },
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.delete_forever_outlined,
-                              color: Colors.red,
+                              color: theme.colorScheme.error,
                             ),
                           ),
                         ],
@@ -191,7 +219,10 @@ class _ReminderCardState extends State<ReminderCard> {
                           horizontal: 40,
                           vertical: 10,
                         ),
-                        child: Text(items.description),
+                        child: Text(
+                          items.description,
+                          style: TextStyle(color: theme.colorScheme.onSurface),
+                        ),
                       ),
 
                       const SizedBox(height: 10),
@@ -199,10 +230,8 @@ class _ReminderCardState extends State<ReminderCard> {
                         children: [
                           FilledButton(
                             onPressed: () => _showSubGoals(context, items),
-                            style: ButtonStyle(
-                              backgroundColor: WidgetStateProperty.all(
-                                Colors.orange[600],
-                              ),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: theme.colorScheme.primary,
                             ),
                             child: const Text('Sub Goals'),
                           ),
@@ -215,12 +244,10 @@ class _ReminderCardState extends State<ReminderCard> {
                               });
                               _updateStats();
                             },
-                            style: ButtonStyle(
-                              backgroundColor: WidgetStateProperty.all(
-                                items.isCompleted
-                                    ? Colors.green
-                                    : Colors.orange[600],
-                              ),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: items.isCompleted
+                                  ? theme.colorScheme.tertiary
+                                  : theme.colorScheme.primary,
                             ),
                             child: Text(
                               items.isCompleted ? 'Completed' : 'Complete',

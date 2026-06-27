@@ -11,11 +11,9 @@ class RemindMe extends StatefulWidget {
 }
 
 class _RemindMeState extends State<RemindMe> {
-  // 1. Separate state variables for Date and Time
   DateTime? _selectedDate;
   TimeOfDay? _selectedTime;
 
-  // 2. The async date picking function
   Future<void> _selectDate(BuildContext context) async {
     final DateTime? pickedDate = await showDatePicker(
       context: context,
@@ -32,7 +30,6 @@ class _RemindMeState extends State<RemindMe> {
     }
   }
 
-  // 3. The async time picking function
   Future<void> _selectTime(BuildContext context) async {
     final TimeOfDay? pickedTime = await showTimePicker(
       context: context,
@@ -63,19 +60,17 @@ class _RemindMeState extends State<RemindMe> {
 
   @override
   Widget build(BuildContext context) {
-    // 4. Compute dynamic label text for the date button
+    final theme = Theme.of(context);
     final String dateButtonText = _selectedDate == null
         ? 'Select Date'
         : DateFormat('MMM dd, yyyy').format(_selectedDate!);
 
-    // 5. Compute dynamic label text for the time button
     final String timeButtonText = _selectedTime == null
         ? 'Select Time'
-        : _selectedTime!.format(context); // Native helper formats to "05:40 PM" automatically
+        : _selectedTime!.format(context);
 
     return Column(
       children: [
-        // Date Selection Row
         Row(
           children: [
             const Icon(Icons.timelapse),
@@ -87,29 +82,32 @@ class _RemindMeState extends State<RemindMe> {
               icon: const Icon(Icons.calendar_today, size: 18),
               label: Text(dateButtonText),
               style: FilledButton.styleFrom(
-                backgroundColor: _selectedDate == null ? Colors.grey : Colors.deepOrange,
-                foregroundColor: Colors.white,
+                backgroundColor: _selectedDate == null
+                    ? theme.colorScheme.onSurfaceVariant
+                    : theme.colorScheme.primary,
+                foregroundColor: theme.colorScheme.onPrimary,
               ),
             ),
           ],
         ),
 
-        const SizedBox(height: 10), // Small spacing block between the two rows
+        const SizedBox(height: 10),
 
-        // Time Selection Row
         Row(
           children: [
-            const Icon(Icons.access_time), // Swapped out icon to fit a clock theme
+            const Icon(Icons.access_time),
             const SizedBox(width: 10),
             const Text('Time'),
             const Spacer(),
             FilledButton.icon(
-              onPressed: () => _selectTime(context), // Triggers time selection function
+              onPressed: () => _selectTime(context),
               icon: const Icon(Icons.timer, size: 18),
-              label: Text(timeButtonText), // Dynamically displays the chosen time string
+              label: Text(timeButtonText),
               style: FilledButton.styleFrom(
-                backgroundColor: _selectedTime == null ? Colors.grey : Colors.deepOrange,
-                foregroundColor: Colors.white,
+                backgroundColor: _selectedTime == null
+                    ? theme.colorScheme.onSurfaceVariant
+                    : theme.colorScheme.primary,
+                foregroundColor: theme.colorScheme.onPrimary,
               ),
             ),
           ],

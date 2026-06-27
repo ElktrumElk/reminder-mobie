@@ -15,7 +15,6 @@ class _SubGoalsInputState extends State<SubGoalsInput> {
 
   @override
   void dispose() {
-    // Memory leak clean-up safety loop rules
     for (var controller in _controllers) {
       controller.dispose();
     }
@@ -27,21 +26,19 @@ class _SubGoalsInputState extends State<SubGoalsInput> {
     return ListenableBuilder(
       listenable: subGoalsListNotifier,
       builder: (context, child) {
+        final theme = Theme.of(context);
         final currentGoals = subGoalsListNotifier.value;
 
-        // Synchronize our controller instances array length to match the notifier data slots lengths
         while (_controllers.length < currentGoals.length) {
           final newIndex = _controllers.length;
           final controller = TextEditingController(text: currentGoals[newIndex]);
 
-          // Capture user text typing modifications back into our source notifier dataset directly
           controller.addListener(() {
             subGoalsListNotifier.value[newIndex] = controller.text;
           });
           _controllers.add(controller);
         }
 
-        // If list cleared or shrunk externally, trim controllers cache arrays sizes safely
         while (_controllers.length > currentGoals.length) {
           _controllers.removeLast().dispose();
         }
@@ -56,19 +53,19 @@ class _SubGoalsInputState extends State<SubGoalsInput> {
               return Padding(
                 padding: const EdgeInsets.only(bottom: 12.0),
                 child: TextField(
-                  controller: _controllers[index], // Key Fix: Assigning the bound persistent memory engine!
-                  style: const TextStyle(fontSize: 15, color: Colors.black),
+                  controller: _controllers[index],
+                  style: TextStyle(fontSize: 15, color: theme.colorScheme.onSurface),
                   decoration: InputDecoration(
                     hintText: 'My Sub Goal',
-                    hintStyle: const TextStyle(color: Colors.grey),
+                    hintStyle: TextStyle(color: theme.colorScheme.onSurfaceVariant),
                     label: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [Text('New Sub Goal')],
                     ),
-                    labelStyle: const TextStyle(color: Colors.orange),
+                    labelStyle: TextStyle(color: theme.colorScheme.primary),
                     enabledBorder: InputBorder.none,
-                    focusedBorder: const UnderlineInputBorder(
-                      borderSide: BorderSide(color: Colors.deepOrange),
+                    focusedBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: theme.colorScheme.primary),
                     ),
                   ),
                 ),

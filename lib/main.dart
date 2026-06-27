@@ -60,13 +60,14 @@ class _AppState extends State<App> {
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.deepOrange,
           brightness: Brightness.light,
+          primary: Colors.deepOrange
         ),
 
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(backgroundColor: Colors.deepOrange),
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.white,
+          backgroundColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
           scrolledUnderElevation: 0,
         ),
@@ -79,10 +80,13 @@ class _AppState extends State<App> {
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.deepOrange,
           brightness: Brightness.dark,
+          surface: Colors.black54,
+            primary: Colors.deepOrange[600]
+
         ),
 
         appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.deepOrange,
+          backgroundColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
           scrolledUnderElevation: 0,
         ),

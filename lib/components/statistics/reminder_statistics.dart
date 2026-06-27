@@ -106,6 +106,7 @@ class _ReminderStatisticsState extends State<ReminderStatistics> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
 
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
@@ -120,7 +121,7 @@ class _ReminderStatisticsState extends State<ReminderStatistics> {
       itemBuilder: (context, index) {
         final itemData = CardLists.statData[index];
         return Card(
-          color: Colors.grey[200],
+          color: theme.colorScheme.surfaceContainerLow,
           elevation: 5,
           borderOnForeground: true,
           child: Padding(
@@ -134,7 +135,10 @@ class _ReminderStatisticsState extends State<ReminderStatistics> {
                     const SizedBox(width: 10),
                     Text(
                       itemData.title,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: theme.colorScheme.onSurface,
+                      ),
                     ),
                   ],
                 ),
@@ -144,7 +148,9 @@ class _ReminderStatisticsState extends State<ReminderStatistics> {
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: index == 0 ? itemData.iconColor : Colors.black,
+                      color: index == 0
+                          ? itemData.iconColor
+                          : theme.colorScheme.onSurface,
                     ),
                   ),
                 ),

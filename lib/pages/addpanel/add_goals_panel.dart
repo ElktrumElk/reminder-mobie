@@ -61,18 +61,18 @@ class _AddGoalsPanelState extends State<AddGoalsPanel> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
         title: const Text('Add Goals'),
-        backgroundColor: Colors.white,
         leading: IconButton(
             onPressed: _handleBack, icon: const Icon(Icons.arrow_back)),
         actions: [
           TextButton(
             onPressed: () {_handleDone(); },
             child:
-                const Text('Done', style: TextStyle(color: Colors.deepOrange)),
+                Text('Done', style: TextStyle(color: theme.colorScheme.primary)),
           ),
         ],
       ),

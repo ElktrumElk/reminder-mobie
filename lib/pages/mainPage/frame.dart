@@ -11,18 +11,25 @@ class Frame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: theme.colorScheme.surface,
         appBar: AppBar(
           title: Row(
             children: [
-              Icon(Icons.timelapse_rounded, color: Colors.deepOrange),
+              Icon(Icons.timelapse_rounded, color: theme.colorScheme.primary),
               SizedBox(width: 10),
-              Text('Reminder', style: TextStyle(color: Colors.deepOrange))
+              Text(
+                'Reminder',
+                style: TextStyle(color: theme.colorScheme.primary),
+              )
             ],
           ),
           actions: [
-            IconButton(onPressed: () => SettingsSheet.show(context), icon: Icon(Icons.settings))
+            IconButton(
+              onPressed: () => SettingsSheet.show(context),
+              icon: Icon(Icons.settings),
+            )
           ],
         ),
         body: MainPage(),

@@ -8,6 +8,7 @@ class MainPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsetsGeometry.all(0),
       child: ListView(
@@ -15,7 +16,7 @@ class MainPage extends StatelessWidget {
           Text(
             'Overview',
             style: TextStyle(
-              color: Colors.grey,
+              color: theme.colorScheme.onSurfaceVariant,
               fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
@@ -36,7 +37,7 @@ class MainPage extends StatelessWidget {
           ),
 
           ListenableBuilder(listenable: filteredGoals, builder: (context, _) {
-            return  ConstrainedBox(
+            return ConstrainedBox(
               constraints: BoxConstraints(maxHeight: 1000),
               child: ReminderCard(),
             );

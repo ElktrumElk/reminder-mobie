@@ -12,6 +12,7 @@ class GoalsInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       padding: const EdgeInsetsGeometry.all(20),
       child: Column(
@@ -21,39 +22,39 @@ class GoalsInput extends StatelessWidget {
             children: [
               TextField(
                 controller: titleController,
-                style: const TextStyle(fontSize: 15, color: Colors.black),
+                style: TextStyle(fontSize: 15, color: theme.colorScheme.onSurface),
                 decoration: InputDecoration(
                   hintText: 'My Goal',
-                  hintStyle: const TextStyle(color: Colors.grey),
+                  hintStyle: TextStyle(color: theme.colorScheme.onSurfaceVariant),
                   label: Row(
                     children: [
-                      Icon(Icons.add, color: Colors.orange),
+                      Icon(Icons.add, color: theme.colorScheme.primary),
                       const Text('Add Title')
                     ],
                   ),
-                  labelStyle: const TextStyle(color: Colors.orange),
+                  labelStyle: TextStyle(color: theme.colorScheme.primary),
                   enabledBorder: InputBorder.none,
-                  focusedBorder: const UnderlineInputBorder(
-                      borderSide: BorderSide(color: Colors.deepOrange)),
+                  focusedBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: theme.colorScheme.primary)),
                 ),
               ),
               const SizedBox(height: 0),
               TextField(
                 controller: descriptionController,
-                style: const TextStyle(fontSize: 15, color: Colors.black),
+                style: TextStyle(fontSize: 15, color: theme.colorScheme.onSurface),
                 decoration: InputDecoration(
                   hintText: 'My goal to complete',
-                  hintStyle: const TextStyle(color: Colors.grey),
+                  hintStyle: TextStyle(color: theme.colorScheme.onSurfaceVariant),
                   label: Row(
                     children: [
-                      Icon(Icons.add, color: Colors.orange),
+                      Icon(Icons.add, color: theme.colorScheme.primary),
                       const Text('Add Description')
                     ],
                   ),
-                  labelStyle: const TextStyle(color: Colors.orange),
+                  labelStyle: TextStyle(color: theme.colorScheme.primary),
                   enabledBorder: InputBorder.none,
-                  focusedBorder: const UnderlineInputBorder(
-                      borderSide: BorderSide(color: Colors.deepOrange)),
+                  focusedBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: theme.colorScheme.primary)),
                 ),
               ),
             ],
